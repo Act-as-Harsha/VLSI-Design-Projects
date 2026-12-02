@@ -1,0 +1,93 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Wed Oct 21 12:26:30 2026
+# Process ID         : 14324
+# Current directory  : D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/FIFO_memory_project
+# Command line       : vivado.exe -gui_launcher_event rodinguilauncherevent4020 D:\VLSI-RELATED-WORK\VLSI-projects\FIFO_MEMORY\FIFO_memory_project\FIFO_memory_project.xpr
+# Log file           : D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/FIFO_memory_project/vivado.log
+# Journal file       : D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/FIFO_memory_project\vivado.jou
+# Running On         : HP
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i5-13420H
+# CPU Frequency      : 2611 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 12
+# Host memory        : 16802 MB
+# Swap memory        : 8321 MB
+# Total Virtual      : 25124 MB
+# Available Virtual  : 5806 MB
+#-----------------------------------------------------------
+start_gui
+open_project D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/FIFO_memory_project/FIFO_memory_project.xpr
+update_compile_order -fileset sources_1
+reset_run synth_1
+launch_runs synth_1 -jobs 6
+wait_on_run synth_1
+launch_runs impl_1 -jobs 6
+wait_on_run impl_1
+open_run impl_1
+report_timing_summary -delay_type min_max -report_unconstrained -check_timing_verbose -max_paths 10 -input_pins -routable_nets -name timing_1
+file mkdir D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/FIFO_memory_project/FIFO_memory_project.srcs/constrs_1
+close [ open D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/FIFO_memory_project/Fifo_constraints.xdc w ]
+import_files -fileset constrs_1 D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/FIFO_memory_project/Fifo_constraints.xdc
+add_files -fileset constrs_1 -norecurse D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/FIFO_memory_project/Fifo_constraints.xdc
+import_files -fileset constrs_1 D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/FIFO_memory_project/Fifo_constraints.xdc
+export_ip_user_files -of_objects  [get_files D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/FIFO_memory_project/FIFO_memory_project.srcs/constrs_1/imports/FIFO_memory_project/Fifo_constraints.xdc] -no_script -reset -force -quiet
+remove_files  -fileset constrs_1 D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/FIFO_memory_project/FIFO_memory_project.srcs/constrs_1/imports/FIFO_memory_project/Fifo_constraints.xdc
+# 1. Check the clock port exists
+get_ports *
+# 2. Apply the clock constraint
+create_clock -name fifo_clk -period 10.000 [get_ports {clk}]
+report_clocks
+check_timing -verbose
+report_timing_summary
+# FIFO clock constraint: 100 MHz
+create_clock -name fifo_clk -period 10.000 [get_ports {clk_100MHz}]
+update_compile_order -fileset constrs_1
+report_clocks
+check_timing -verbose
+report_timing_summary
+copy_run -name impl_1_copy_1 [get_runs impl_1] -parent_run synth_1
+set_property part xc7z020clg400-1 [current_project]
+# PYNQ-Z2: xc7z020clg400-1
+# 125 MHz PL clock
+set_property -dict {PACKAGE_PIN H16 IOSTANDARD LVCMOS33} [get_ports {clk_100MHz}]
+create_clock -name fifo_clk -period 8.000 -waveform {0.000 4.000} [get_ports {clk_100MHz}]
+get_property PART [current_project]
+set_property PART xc7z020clg400-1 [current_project]
+update_compile_order -fileset sources_1
+update_compile_order -fileset constrs_1
+reset_run synth_1
+launch_runs synth_1 -jobs 4
+wait_on_run synth_1
+reset_run impl_1
+launch_runs impl_1 -to_step write_bitstream -jobs 4
+wait_on_run impl_1
+set_property target_constrs_file D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/FIFO_memory_project/Fifo_constraints.xdc [current_fileset -constrset]
+save_constraints -force
+# 1. Close the currently open implementation design
+close_design
+# 2. Select the constraints set
+current_fileset -constrset
+# 3. Set the target constraints file
+set_property target_constrs_file {D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/FIFO_memory_project/Fifo_constraints.xdc} [current_fileset -constrset]
+# 4. Check the constraints file is included
+get_files -of_objects [get_filesets constrs_1]
+# 5. Save the project
+save_project
+# Verify FPGA part
+get_property PART [current_project]
+# Verify constraint file
+get_files -of_objects [get_filesets constrs_1]
+# Verify constraint file is enabled
+get_property IS_ENABLED [get_files {Fifo_constraints.xdc}]
+# Check implementation run status
+get_property STATUS [get_runs impl_1]
+# Find implementation log directory
+get_property DIRECTORY [get_runs impl_1]
+set run_dir [get_property DIRECTORY [get_runs impl_1]]
+puts "$run_dir/runme.log"

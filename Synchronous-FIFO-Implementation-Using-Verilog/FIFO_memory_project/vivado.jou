@@ -1,0 +1,43 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Wed Dec  2 18:31:26 2026
+# Process ID         : 23688
+# Current directory  : D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/FIFO_memory_project
+# Command line       : vivado.exe -gui_launcher_event rodinguilauncherevent5792 D:\VLSI-RELATED-WORK\VLSI-projects\FIFO_MEMORY\FIFO_memory_project\FIFO_memory_project.xpr
+# Log file           : D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/FIFO_memory_project/vivado.log
+# Journal file       : D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/FIFO_memory_project\vivado.jou
+# Running On         : Born-as-Harsha
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i5-13420H
+# CPU Frequency      : 2611 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 12
+# Host memory        : 16802 MB
+# Swap memory        : 9126 MB
+# Total Virtual      : 25929 MB
+# Available Virtual  : 7928 MB
+#-----------------------------------------------------------
+start_gui
+oopen_project D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/FIFO_memory_project/FIFO_memory_project.xprupdate_compile_order -fileset sources_1
+export_ip_user_files -of_objects  [get_files D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/fifo_test_tb.v] -no_script -reset -force -quiet
+remove_files  -fileset sim_1 D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/fifo_test_tb.v
+reset_run synth_1
+launch_runs synth_1 -jobs 6
+wait_on_run synth_1
+launch_runs impl_1 -jobs 6
+wait_on_run impl_1
+launch_runs impl_1 -to_step write_bitstream -jobs 6
+wait_on_run impl_1
+reset_run synth_1
+launch_runs impl_1 -to_step write_bitstream -jobs 6
+open_run impl_1
+close_design
+open_run synth_1 -name synth_1
+write_schematic -format pdf -orientation portrait -force D:/VLSI-RELATED-WORK/VLSI-projects/FIFO_MEMORY/schematic.pdf
+launch_simulation
+source fifo_core_tb.tcl
+close_sim
